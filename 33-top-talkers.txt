@@ -1,0 +1,5 @@
+fields c_ip, c_country, asn
+| filter log="access"
+| stats count() as reqs, count_distinct(uri_stem) as paths by c_ip, c_country, asn
+| sort reqs desc
+| limit 50

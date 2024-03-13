@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, c_country, uri_stem, uri_query, sc_status, user_agent
+| filter log="access"
+| filter uri_query like /(?i)(union(\s|\+)+select|\bor\b\s+\d+\s*=\s*\d+|'\s*or\s*'|"\s*or\s*"|sleep\s*\(|benchmark\s*\(|waitfor\s+delay|information_schema|xp_cmdshell|drop\s+table|--|\/\*|0x[0-9a-f]{6}|concat\s*\(|char\s*\()/ or uri_stem like /(?i)(union(\s|\+)+select|information_schema)/
+| sort @timestamp desc
+| limit 200

@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, c_country, uri_stem, uri_query, sc_status
+| filter log="access"
+| filter uri_query like /(?i)(\$ne\b|\$gt\b|\$lt\b|\$where\b|\$regex\b|\$in\b|\[\$|<!entity|<!doctype[^>]+system|<!\[cdata\[|\)\(uid=|\*\)\(|\)\(\||admin\)\()/
+| sort @timestamp desc
+| limit 200

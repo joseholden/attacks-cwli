@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, c_country, asn, user_agent, uri_stem, sc_status
+| filter log="access"
+| filter user_agent like /(?i)(sqlmap|nikto|nmap|masscan|nuclei|acunetix|nessus|openvas|dirbuster|dirb|gobuster|feroxbuster|wpscan|joomscan|zgrab|hydra|sqlninja|havij|w3af|arachni|wfuzz|ffuf|libwww|scrapy)/
+| sort @timestamp desc
+| limit 200

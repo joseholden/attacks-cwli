@@ -1,0 +1,6 @@
+fields @timestamp, c_ip, c_country, asn, uri_query, sc_status, user_agent
+| filter log="access" and uri_stem like /\/v1\/user/ and uri_query like /email=/
+| parse uri_query /email=(?<email>[^&]*)/
+| filter ispresent(email) and email not like /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/
+| sort @timestamp desc
+| limit 200

@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, c_country, uri_stem, uri_query, sc_status, user_agent
+| filter log="access"
+| filter uri_query like /(?i)(<script|%3cscript|<\/script|onerror\s*=|onload\s*=|onmouseover\s*=|javascript:|<svg|<img|<iframe|alert\s*\(|prompt\s*\(|confirm\s*\(|document\.(cookie|location)|fromcharcode)/ or uri_stem like /(?i)(<script|onerror=|alert\()/
+| sort @timestamp desc
+| limit 200

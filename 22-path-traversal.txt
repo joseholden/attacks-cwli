@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, c_country, cs_method, uri_stem, uri_query, sc_status
+| filter log="access"
+| filter uri_stem like /(?i)(\.\.\/|\.\.\\|\/etc\/(passwd|shadow|hosts)|\/proc\/self|c:\\windows|win\.ini|\/\.env|\/\.git|\/\.ssh|id_rsa|\.aws\/credentials|wp-config|\.htpasswd|phpmyadmin|\/wp-admin|\/web-inf)/ or uri_query like /(?i)(\.\.\/|\.\.%2f|%2e%2e|\/etc\/passwd|\/\.env|id_rsa|\.aws\/)/
+| sort @timestamp desc
+| limit 200

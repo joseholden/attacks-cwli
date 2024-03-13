@@ -1,0 +1,6 @@
+fields c_ip, c_country, asn, user_agent
+| filter log="access"
+| filter uri_query like /(?i)(union(\s|\+)+select|'\s*or\s*'|\b\d+=\d+\b|<script|onerror=|javascript:|\.\.\/|\/etc\/passwd|jndi:|169\.254\.169\.254|sleep\s*\(|information_schema|\$\{|;\s*(cat|id|ls)\b|<\?php|base64_decode)/ or user_agent like /(?i)(sqlmap|nikto|nmap|nuclei|gobuster|wpscan|masscan)/
+| stats count() as attacks, count_distinct(uri_query) as distinct_payloads, earliest(@timestamp) as first_seen, latest(@timestamp) as last_seen by c_ip, c_country, asn
+| sort attacks desc
+| limit 50

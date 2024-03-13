@@ -1,0 +1,6 @@
+fields @timestamp, c_ip, c_country, asn, uri_query, sc_status, user_agent
+| filter log="access" and uri_stem like /\/v1\/product/ and uri_query like /id=/
+| parse uri_query /id=(?<pid>[^&]*)/
+| filter ispresent(pid) and pid like /[^A-Za-z0-9]/
+| sort @timestamp desc
+| limit 200

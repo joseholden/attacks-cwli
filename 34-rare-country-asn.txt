@@ -1,0 +1,5 @@
+fields c_country, asn
+| filter log="access"
+| stats count() as reqs, count_distinct(c_ip) as ips by c_country, asn
+| sort reqs asc
+| limit 50

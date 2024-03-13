@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, c_country, uri_stem, uri_query, sc_status
+| filter log="access"
+| filter uri_query like /(?i)((https?|ftp|file|gopher|dict|data):\/\/|169\.254\.169\.254|\blocalhost\b|127\.0\.0\.1|0\.0\.0\.0|\/latest\/meta-data|metadata\.google)/
+| sort @timestamp desc
+| limit 200

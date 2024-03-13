@@ -1,0 +1,12 @@
+fields c_ip, c_country, asn, user_agent
+| filter log="access"
+| filter (uri_query like /(?i)(union(\s|\+)+select|'\s*or\s*'|\b\d+\s*=\s*\d+\b|sleep\s*\(|information_schema|--|\/\*|drop\s+table)/)
+   or (uri_query like /(?i)(<script|onerror\s*=|javascript:|<svg|<img|alert\s*\(|document\.cookie)/)
+   or (uri_stem like /(?i)(\.\.\/|\/etc\/passwd|\/\.env|\/\.git|id_rsa|\.aws\/|wp-config|phpmyadmin)/)
+   or (uri_query like /(?i)(;\s*(cat|ls|id|whoami)\b|\$\(|`|\/bin\/(ba)?sh|jndi:|\$\{|169\.254\.169\.254|(system|exec|eval)\s*\()/)
+   or (user_agent like /(?i)(sqlmap|nikto|nmap|nuclei|gobuster|wpscan|masscan|ffuf)/)
+   or (uri_stem like /\/v1\/user/ and uri_query like /email=/ and uri_query not like /email=[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(&|$)/)
+   or (uri_stem like /\/v1\/product/ and uri_query like /id=/ and uri_query not like /id=[A-Za-z0-9]+(&|$)/)
+| stats count() as suspicious, count_distinct(uri_query) as distinct_payloads, latest(@timestamp) as last_seen by c_ip, c_country, asn
+| sort suspicious desc
+| limit 50

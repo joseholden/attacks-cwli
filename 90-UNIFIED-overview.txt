@@ -1,0 +1,15 @@
+fields @timestamp, c_ip, c_country, asn, cs_method, uri_stem, uri_query, user_agent, sc_status
+| filter log="access"
+| filter (uri_query like /(?i)(union(\s|\+)+select|'\s*or\s*'|"\s*or\s*"|\b\d+\s*=\s*\d+\b|sleep\s*\(|benchmark\s*\(|waitfor\s+delay|information_schema|xp_cmdshell|drop\s+table|--|\/\*|0x[0-9a-f]{6}|concat\s*\()/)
+   or (uri_query like /(?i)(<script|%3cscript|onerror\s*=|onload\s*=|javascript:|<svg|<img|<iframe|alert\s*\(|prompt\s*\(|document\.(cookie|location)|fromcharcode)/)
+   or (uri_stem like /(?i)(\.\.\/|\.\.\\|\/etc\/(passwd|shadow)|\/proc\/self|win\.ini|\/\.env|\/\.git|\/\.ssh|id_rsa|\.aws\/|wp-config|\.htpasswd|phpmyadmin|\/wp-admin)/)
+   or (uri_query like /(?i)(;\s*(cat|ls|id|whoami|curl|wget|nc|bash|sh)\b|\|\s*(id|ls|cat)\b|\$\(|`|\/bin\/(ba)?sh|&&\s*(id|ls|cat)|nslookup)/)
+   or (uri_query like /(?i)((https?|ftp|file|gopher|dict):\/\/|169\.254\.169\.254|\blocalhost\b|127\.0\.0\.1|\/latest\/meta-data)/)
+   or (uri_query like /(?i)(\$\{[^}]*\}|\{\{[^}]*\}\}|<%[=\s@]|<\?php|php:\/\/|jndi:|\$\{jndi|(system|passthru|exec|eval|shell_exec)\s*\(|base64_decode)/)
+   or (uri_query like /(?i)(\$ne\b|\$gt\b|\$where\b|\$regex\b|<!entity|<!doctype[^>]+system|\)\(uid=|\*\)\()/)
+   or (user_agent like /(?i)(sqlmap|nikto|nmap|masscan|nuclei|acunetix|dirbuster|gobuster|wpscan|zgrab|hydra|sqlninja|ffuf|wfuzz)/)
+   or (uri_stem like /\/v1\/user/ and uri_query like /email=/ and uri_query not like /email=[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(&|$)/)
+   or (uri_stem like /\/v1\/product/ and uri_query like /id=/ and uri_query not like /id=[A-Za-z0-9]+(&|$)/)
+   or (cs_method not in ["GET", "POST", "PUT", "HEAD", "OPTIONS"])
+| sort @timestamp desc
+| limit 300

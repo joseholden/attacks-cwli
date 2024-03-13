@@ -1,0 +1,5 @@
+fields c_ip, c_country, asn
+| filter log="access" and sc_status >= 400
+| stats count() as errors, count_distinct(uri_stem) as distinct_paths, count_distinct(sc_status) as status_kinds by c_ip, c_country, asn
+| sort errors desc
+| limit 50

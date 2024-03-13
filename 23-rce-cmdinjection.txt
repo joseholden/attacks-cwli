@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, c_country, uri_stem, uri_query, sc_status, user_agent
+| filter log="access"
+| filter uri_query like /(?i)(;\s*(cat|ls|id|whoami|uname|pwd|curl|wget|ping|nc|bash|sh)\b|\|\s*(id|ls|cat|nc)\b|\$\(|`|\/bin\/(ba)?sh|\(\)\s*\{|&&\s*(id|ls|cat)|%0a\s*(cat|id)|nslookup|dig\s)/
+| sort @timestamp desc
+| limit 200

@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, cs_method, uri_stem, sc_status, user_agent
+| filter log="access"
+| filter uri_stem not like /^\/v1\/(user|product|stress)/ and uri_stem not like /^\/images\// and uri_stem not like /healthcheck/
+| sort @timestamp desc
+| limit 200

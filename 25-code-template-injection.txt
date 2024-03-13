@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, c_country, uri_stem, uri_query, sc_status
+| filter log="access"
+| filter uri_query like /(?i)(\$\{[^}]*\}|\{\{[^}]*\}\}|<%[=\s@]|<\?php|<\?=|php:\/\/|expect:\/\/|jndi:|\$\{jndi|(system|passthru|exec|eval|shell_exec|assert)\s*\(|base64_decode|__import__)/
+| sort @timestamp desc
+| limit 200

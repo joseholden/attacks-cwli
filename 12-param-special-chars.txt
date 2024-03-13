@@ -1,0 +1,5 @@
+fields @timestamp, c_ip, cs_method, uri_stem, uri_query, sc_status, user_agent
+| filter log="access" and uri_stem like /\/v1\//
+| filter uri_query like /[<>'"();|$` \\]|--|\/\*/
+| sort @timestamp desc
+| limit 200
